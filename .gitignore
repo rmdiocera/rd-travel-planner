@@ -5,6 +5,7 @@
 /public/hot
 /public/images
 /public/storage
+/specs
 /storage/*.key
 /storage/pail
 /resources/js/actions
@@ -13,6 +14,7 @@
 /vendor
 .DS_Store
 .env
+.env.testing
 .env.backup
 .env.production
 .phpactor.json
