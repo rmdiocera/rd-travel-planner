@@ -15,15 +15,10 @@ use Illuminate\Console\Command;
 #[Description('Get place photos from Unsplash API')]
 class FetchPlacePhotos extends Command
 {
-    public function __construct(private UnsplashPhotoService $photos)
+    public function handle(UnsplashPhotoService $photos): void
     {
-        parent::__construct();
-    }
-
-    public function handle(): void
-    {
-        Place::whereDoesntHave('images')->each(function (Place $place) {
-            $fetch_place_photos = $this->photos->fetchPlacePhotos($place);
+        Place::whereDoesntHave('images')->each(function (Place $place) use ($photos) {
+            $fetch_place_photos = $photos->fetchPlacePhotos($place);
 
             if (! $fetch_place_photos) {
                 $this->error("Failed to fetch photos for place: ({$place->name})");
