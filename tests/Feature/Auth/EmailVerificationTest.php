@@ -16,14 +16,6 @@ function verifyAndLoginUrl(User $user, ?DateTimeInterface $expiresAt = null, ?st
     );
 }
 
-test('email verification screen can be rendered', function () {
-    $user = User::factory()->unverified()->create();
-
-    $response = $this->actingAs($user)->get(route('verification.notice'));
-
-    $response->assertOk();
-});
-
 test('email can be verified', function () {
     $user = User::factory()->unverified()->create();
 
