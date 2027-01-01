@@ -63,6 +63,6 @@ jobs:
           envs: TOKEN,USER
           script: |
             echo "$TOKEN" | docker login ghcr.io -u "$USER" --password-stdin
-            cd /home/ubuntu/apps/dayfarer-api
+            cd /home/ubuntu/apps/rd-travel-planner
             docker compose -f compose.prod.yml pull
             docker compose -f compose.prod.yml up -d
