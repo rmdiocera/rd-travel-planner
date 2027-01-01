@@ -11,6 +11,8 @@ permissions:
   packages: write
 
 env:
+  USER: ${{ github.actor }}
+  TOKEN: ${{ secrets.GITHUB_TOKEN }}
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
 
@@ -53,14 +55,12 @@ jobs:
 
       - name: Connect and deploy via SSH
         uses: appleboy/ssh-action@v1
-        env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          USER: ${{ github.actor }}
         with:
           host: ${{ secrets.LIGHTSAIL_HOST }}
           username: ${{ secrets.LIGHTSAIL_USERNAME }}
           key: ${{ secrets.LIGHTSAIL_SSH_KEY }}
           port: 22
+          envs: TOKEN,USER
           script: |
             echo "$TOKEN" | docker login ghcr.io -u "$USER" --password-stdin
             cd /home/ubuntu/apps/dayfarer-api
