@@ -1,0 +1,12 @@
+FROM serversideup/php:8.5-cli AS build
+COPY --chown=www-data:www-data composer.json composer.lock ./
+RUN composer install --no-dev --no-interaction --no-scripts --no-autoloader
+COPY --chown=www-data:www-data . .
+RUN composer dump-autoload --optimize --no-dev --no-interaction
+
+FROM serversideup/php:8.5-fpm-nginx AS production
+ENV PHP_OPCACHE_ENABLE=1 \
+    HEALTHCHECK_PATH=/up
+COPY --chown=www-data:www-data . /var/www/html
+COPY --from=build --chown=www-data:www-data /var/www/html/vendor /var/www/html/vendor
+COPY --from=build --chown=www-data:www-data /var/www/html/bootstrap/cache /var/www/html/bootstrap/cache
